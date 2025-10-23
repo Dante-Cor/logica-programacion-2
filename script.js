@@ -1,23 +1,29 @@
+
 const celsiusInput = document.getElementById('celsius-input');
 const convertidoBtn = document.getElementById('convertir-btn');
+const resultadoFahrenheit = document.getElementById('resultado-fahrenheit');
+const resultadoKelvin = document.getElementById('resultado-kelvin');
 
 convertidoBtn.addEventListener('click', function() {
-    const celsiusValueString = celsiusInput.value.trim(); 
+    const celsiusValueString = celsiusInput.value.trim();
+    
     const celsius = parseFloat(celsiusValueString);
 
     if (celsiusValueString === '' || isNaN(celsius)) {
-        console.log("Dato no válido. Por favor, ingrese un número."); 
         alert("Error, por favor, ingrese una temperatura numérica válida.");
+        
+
         celsiusInput.value = '';
+        resultadoFahrenheit.textContent = 'Fahrenheit: -';
+        resultadoKelvin.textContent = 'Kelvin: -';
+        
         return;
     }
 
     const fahrenheit = (celsius * 9/5) + 32;  
     const kelvin = celsius + 273.15; 
 
-    
-    console.log(`Temperatura en Celsius: ${celsius}°C`);
-    console.log(`Temperatura en Fahrenheit: ${fahrenheit.toFixed(2)}°F`);
-    console.log(`Temperatura en Kelvin: ${kelvin.toFixed(2)}K`);
-    
+    resultadoFahrenheit.textContent = `Fahrenheit: ${fahrenheit.toFixed(2)}°F`;
+    resultadoKelvin.textContent = `Kelvin: ${kelvin.toFixed(2)}K`;
+
 });
